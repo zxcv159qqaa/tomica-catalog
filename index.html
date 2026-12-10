@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomica 收藏目錄</title>
+<style>
+  :root { color-scheme: light dark; --border: #8884; --muted: #888; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; margin: 0; padding: 16px; max-width: 960px; margin-inline: auto; }
+  h1 { font-size: 1.4rem; margin: 8px 0 4px; }
+  .stats { color: var(--muted); margin-bottom: 16px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .controls input, .controls select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; background: transparent; color: inherit; }
+  .controls input { flex: 1 1 200px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+  .placeholder { width: 100%; aspect-ratio: 4/3; border-radius: 8px; margin-bottom: 10px; display: grid; place-items: center; font-size: 2.4rem; background: #8882; }
+  .id { font-weight: 700; }
+  .name { font-size: 1.05rem; margin: 2px 0 8px; }
+  .meta { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+  .empty { text-align: center; color: var(--muted); padding: 48px 16px; line-height: 1.8; }
+  code { background: #8882; padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>Tomica 收藏目錄</h1>
+<div class="stats" id="stats">載入中…</div>
+<div class="controls">
+  <input id="q" type="search" placeholder="搜尋編號、車名、備註…">
+  <select id="series"><option value="">全部系列</option></select>
+  <select id="sort">
+    <option value="id">依編號</option>
+    <option value="name">依車名</option>
+    <option value="purchaseDate">依入手日期</option>
+    <option value="purchasePriceTWD">依價格</option>
+  </select>
+</div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden></div>
+
+<script>
+const state = { items: [] };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function render() {
+  const q = $("q").value.trim().toLowerCase();
+  const series = $("series").value;
+  const sort = $("sort").value;
+  let items = state.items.filter(it =>
+    (!series || it.series === series) &&
+    (!q || [it.id, it.name, it.series, it.notes, it.location].join(" ").toLowerCase().includes(q))
+  );
+  items.sort((a, b) => String(a[sort] ?? "").localeCompare(String(b[sort] ?? ""), "zh-Hant", { numeric: true }));
+
+  const total = state.items.length;
+  const spent = state.items.reduce((sum, it) => sum + (Number(it.purchasePriceTWD) || 0), 0);
+  $("stats").textContent = `共 ${total} 台 · 總花費 NT$ ${spent.toLocaleString()}` +
+    (items.length !== total ? ` · 目前顯示 ${items.length} 台` : "");
+
+  $("grid").innerHTML = items.map(it => `
+    <article class="card">
+      ${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `<div class="placeholder">🚗</div>`}
+      <div class="id">${esc(it.id)}</div>
+      <div class="name">${esc(it.name)}</div>
+      <div class="meta">
+        ${it.series ? `系列：${esc(it.series)}<br>` : ""}
+        ${it.scale ? `比例：${esc(it.scale)}<br>` : ""}
+        ${it.purchaseDate ? `入手：${esc(it.purchaseDate)}${it.purchasePriceTWD ? ` · NT$ ${Number(it.purchasePriceTWD).toLocaleString()}` : ""}<br>` : ""}
+        ${it.condition ? `品相：${esc(it.condition)}<br>` : ""}
+        ${it.location ? `位置：${esc(it.location)}<br>` : ""}
+        ${it.notes ? esc(it.notes) : ""}
+      </div>
+    </article>`).join("");
+
+  const empty = $("empty");
+  if (!state.items.length) {
+    empty.hidden = false;
+    empty.innerHTML = "還沒有收藏資料。<br>在 <code>data/collection.json</code> 新增第一台車，格式見 README。";
+  } else if (!items.length) {
+    empty.hidden = false;
+    empty.textContent = "沒有符合條件的車，換個關鍵字試試。";
+  } else {
+    empty.hidden = true;
+  }
+}
+
+fetch("data/collection.json")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(items => {
+    state.items = Array.isArray(items) ? items : [];
+    [...new Set(state.items.map(it => it.series).filter(Boolean))].sort()
+      .forEach(s => $("series").insertAdjacentHTML("beforeend", `<option>${esc(s)}</option>`));
+    render();
+  })
+  .catch(() => {
+    $("stats").textContent = "";
+    $("empty").hidden = false;
+    $("empty").innerHTML = "讀不到 <code>data/collection.json</code>。<br>請透過本機伺服器或 GitHub Pages 開啟，不要直接用 file:// 開。";
+  });
+
+["q", "series", "sort"].forEach(id => $(id).addEventListener("input", render));
+</script>
+</body>
+</html>
