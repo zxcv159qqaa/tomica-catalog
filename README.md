@@ -4,7 +4,7 @@
 
 ## 使用方式
 
-- 收藏資料放在 `data/collection.json`，新增一台車就加一筆物件。
+- 收藏資料放在 `data/collection.json`，新增一台車就加一筆物件；也可以在網頁上點「＋ 新增車輛」直接登録（存在瀏覽器本機），再用「匯出」下載 JSON 回存到 repo。
 - 用瀏覽器開啟 `index.html`（需透過本機伺服器或 GitHub Pages，`file://` 無法讀取 JSON），或在 repo 設定啟用 GitHub Pages 後直接用手機查詢。
 - 頁面提供關鍵字搜尋、系列篩選、排序，以及總台數與總花費統計。
 

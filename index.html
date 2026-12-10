@@ -3,105 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tomica 收藏目錄</title>
+<title>TOMICA 收藏目錄｜コレクション台帳</title>
 <style>
-  :root { color-scheme: light dark; --border: #8884; --muted: #888; }
-  * { box-sizing: border-box; }
-  body { font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; margin: 0; padding: 16px; max-width: 960px; margin-inline: auto; }
-  h1 { font-size: 1.4rem; margin: 8px 0 4px; }
-  .stats { color: var(--muted); margin-bottom: 16px; }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .controls input, .controls select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; background: transparent; color: inherit; }
-  .controls input { flex: 1 1 200px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-  .card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-  .card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
-  .placeholder { width: 100%; aspect-ratio: 4/3; border-radius: 8px; margin-bottom: 10px; display: grid; place-items: center; font-size: 2.4rem; background: #8882; }
-  .id { font-weight: 700; }
-  .name { font-size: 1.05rem; margin: 2px 0 8px; }
-  .meta { color: var(--muted); font-size: .9rem; line-height: 1.6; }
-  .empty { text-align: center; color: var(--muted); padding: 48px 16px; line-height: 1.8; }
-  code { background: #8882; padding: 1px 6px; border-radius: 6px; }
+  :root{
+    --ink:#e8e4da; --muted:#9a958a; --bg:#17181a; --panel:#202124; --panel2:#26272b;
+    --line:#3a3b40; --red:#d63a2f; --amber:#e8a33d; --steel:#7d8590;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink); background:
+      repeating-linear-gradient(0deg, transparent 0 47px, #ffffff08 47px 48px),
+      repeating-linear-gradient(90deg, transparent 0 47px, #ffffff08 47px 48px),
+      radial-gradient(1200px 500px at 80% -10%, #2c2d31 0%, var(--bg) 60%);
+    font-family:"Hiragino Kaku Gothic ProN","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    min-height:100vh;
+  }
+  .wrap{max-width:1080px;margin-inline:auto;padding:20px 16px 64px;position:relative}
+  header{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));padding:22px 22px 18px;position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:repeating-linear-gradient(45deg,var(--amber) 0 16px,#17181a 16px 32px)}
+  .kicker{letter-spacing:.35em;font-size:.72rem;color:var(--amber);text-transform:uppercase;margin-top:6px}
+  h1{margin:6px 0 2px;font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:.06em;font-weight:800}
+  h1 .red{color:var(--red)}
+  .sub{color:var(--muted);letter-spacing:.2em;font-size:.85rem}
+  .vertical{position:absolute;right:18px;top:34px;writing-mode:vertical-rl;letter-spacing:.5em;color:var(--steel);font-size:.8rem;border-right:1px solid var(--line);padding-right:10px}
+  .stats{display:flex;flex-wrap:wrap;gap:0;margin-top:18px;border:1px solid var(--line)}
+  .stat{flex:1 1 140px;padding:12px 16px;background:#00000033}
+  .stat+.stat{border-left:1px solid var(--line)}
+  .stat b{display:block;font-size:1.5rem;font-family:ui-monospace,Menlo,monospace;font-weight:700}
+  .stat span{color:var(--muted);font-size:.78rem;letter-spacing:.25em}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+  .controls input,.controls select,.controls button{
+    padding:12px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    font-size:1rem;border-radius:2px;outline:none;
+  }
+  .controls input{flex:1 1 220px}
+  .controls input:focus,.controls select:focus{border-color:var(--amber)}
+  button{cursor:pointer;letter-spacing:.15em;font-weight:700}
+  button.primary{background:var(--red);border-color:var(--red);color:#fff}
+  button:hover{filter:brightness(1.15)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);padding:16px;position:relative}
+  .card::before,.card::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#cfd4da,#555b63);top:10px}
+  .card::before{left:10px}.card::after{right:10px}
+  .card img,.placeholder{width:100%;aspect-ratio:4/3;object-fit:cover;margin:14px 0 12px;border:1px solid var(--line);display:grid;place-items:center;background:#101112;font-size:2.6rem}
+  .id{font-family:ui-monospace,Menlo,monospace;color:var(--amber);font-weight:700;letter-spacing:.1em}
+  .name{font-size:1.12rem;font-weight:700;margin:3px 0 10px}
+  .meta{color:var(--muted);font-size:.9rem;line-height:1.75;border-top:1px dashed var(--line);padding-top:10px}
+  .meta b{color:var(--ink);font-weight:600}
+  .tag{display:inline-block;border:1px solid var(--steel);color:var(--steel);padding:1px 8px;font-size:.75rem;letter-spacing:.15em;margin-bottom:8px}
+  .del{position:absolute;right:12px;bottom:12px;background:none;border:1px solid var(--line);color:var(--muted);padding:4px 10px;font-size:.8rem}
+  .empty{border:1px dashed var(--line);text-align:center;color:var(--muted);padding:56px 20px;line-height:2;letter-spacing:.08em}
+  dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:0;width:min(520px,92vw)}
+  dialog::backdrop{background:#000a}
+  form{padding:22px;display:grid;gap:12px}
+  form h2{margin:0;letter-spacing:.15em}
+  form label{display:grid;gap:5px;font-size:.85rem;color:var(--muted);letter-spacing:.1em}
+  form input,form select{padding:11px 12px;border:1px solid var(--line);background:#141517;color:var(--ink);font-size:1rem;border-radius:2px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+  .actions button{padding:11px 18px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
+  footer{margin-top:36px;color:var(--steel);font-size:.8rem;letter-spacing:.25em;text-align:center}
+  @media(max-width:560px){.vertical{display:none}.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<h1>Tomica 收藏目錄</h1>
-<div class="stats" id="stats">載入中…</div>
-<div class="controls">
-  <input id="q" type="search" placeholder="搜尋編號、車名、備註…">
-  <select id="series"><option value="">全部系列</option></select>
-  <select id="sort">
-    <option value="id">依編號</option>
-    <option value="name">依車名</option>
-    <option value="purchaseDate">依入手日期</option>
-    <option value="purchasePriceTWD">依價格</option>
-  </select>
+<div class="wrap">
+  <header>
+    <div class="vertical">トミカ・コレクション</div>
+    <div class="kicker">Die-Cast Collection Ledger</div>
+    <h1><span class="red">TOMICA</span> 收藏目錄</h1>
+    <div class="sub">コレクション台帳 ／ 車両管理</div>
+    <div class="stats">
+      <div class="stat"><b id="statCount">–</b><span>總台數 車両数</span></div>
+      <div class="stat"><b id="statSpent">–</b><span>總花費 NT$</span></div>
+      <div class="stat"><b id="statSeries">–</b><span>系列数</span></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="搜尋編號、車名、備註… 検索">
+    <select id="series"><option value="">全部系列</option></select>
+    <select id="sort">
+      <option value="id">依編號</option>
+      <option value="name">依車名</option>
+      <option value="purchaseDate">依入手日期</option>
+      <option value="purchasePriceTWD">依價格</option>
+    </select>
+    <button class="primary" id="addBtn">＋ 新增車輛</button>
+    <button id="exportBtn" title="匯出目前全部資料為 JSON">匯出</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden></div>
+  <footer>在庫確認 ／ 重複購入防止</footer>
 </div>
-<div class="grid" id="grid"></div>
-<div class="empty" id="empty" hidden></div>
+
+<dialog id="dlg">
+  <form id="addForm" method="dialog">
+    <h2>新增車輛 車両登録</h2>
+    <div class="row">
+      <label>編號 *<input name="id" required placeholder="No.1"></label>
+      <label>車名 *<input name="name" required placeholder="Nissan GT-R"></label>
+    </div>
+    <div class="row">
+      <label>系列<input name="series" placeholder="一般系列 / Premium"></label>
+      <label>比例<input name="scale" placeholder="1/62"></label>
+    </div>
+    <div class="row">
+      <label>入手日期<input name="purchaseDate" type="date"></label>
+      <label>入手價格 NT$<input name="purchasePriceTWD" type="number" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="row">
+      <label>品相<input name="condition" placeholder="全新未拆"></label>
+      <label>存放位置<input name="location" placeholder="展示櫃 A-1"></label>
+    </div>
+    <label>備註<input name="notes"></label>
+    <div class="actions">
+      <button type="button" id="cancelBtn">取消</button>
+      <button type="submit" class="primary" style="background:var(--red);border-color:var(--red);color:#fff">登録</button>
+    </div>
+  </form>
+</dialog>
 
 <script>
-const state = { items: [] };
+const KEY = "tomica-local-items";
+const state = { remote: [], local: JSON.parse(localStorage.getItem(KEY) || "[]") };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all = () => [...state.remote, ...state.local.map((it, i) => ({...it, _local: i}))];
+
+function refreshSeries() {
+  const cur = $("series").value;
+  const list = [...new Set(all().map(it => it.series).filter(Boolean))].sort();
+  $("series").innerHTML = '<option value="">全部系列</option>' + list.map(s => `<option>${esc(s)}</option>`).join("");
+  $("series").value = list.includes(cur) ? cur : "";
+}
 
 function render() {
-  const q = $("q").value.trim().toLowerCase();
-  const series = $("series").value;
-  const sort = $("sort").value;
-  let items = state.items.filter(it =>
+  const items0 = all();
+  const q = $("q").value.trim().toLowerCase(), series = $("series").value, sort = $("sort").value;
+  let items = items0.filter(it =>
     (!series || it.series === series) &&
-    (!q || [it.id, it.name, it.series, it.notes, it.location].join(" ").toLowerCase().includes(q))
-  );
-  items.sort((a, b) => String(a[sort] ?? "").localeCompare(String(b[sort] ?? ""), "zh-Hant", { numeric: true }));
+    (!q || [it.id, it.name, it.series, it.notes, it.location].join(" ").toLowerCase().includes(q)));
+  items.sort((a,b) => String(a[sort] ?? "").localeCompare(String(b[sort] ?? ""), "zh-Hant", {numeric:true}));
 
-  const total = state.items.length;
-  const spent = state.items.reduce((sum, it) => sum + (Number(it.purchasePriceTWD) || 0), 0);
-  $("stats").textContent = `共 ${total} 台 · 總花費 NT$ ${spent.toLocaleString()}` +
-    (items.length !== total ? ` · 目前顯示 ${items.length} 台` : "");
+  $("statCount").textContent = items0.length;
+  $("statSpent").textContent = items0.reduce((s,it) => s + (Number(it.purchasePriceTWD)||0), 0).toLocaleString();
+  $("statSeries").textContent = new Set(items0.map(it => it.series).filter(Boolean)).size;
 
   $("grid").innerHTML = items.map(it => `
     <article class="card">
       ${it.photo ? `<img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy">` : `<div class="placeholder">🚗</div>`}
+      ${it.series ? `<span class="tag">${esc(it.series)}</span>` : ""}
       <div class="id">${esc(it.id)}</div>
       <div class="name">${esc(it.name)}</div>
       <div class="meta">
-        ${it.series ? `系列：${esc(it.series)}<br>` : ""}
-        ${it.scale ? `比例：${esc(it.scale)}<br>` : ""}
-        ${it.purchaseDate ? `入手：${esc(it.purchaseDate)}${it.purchasePriceTWD ? ` · NT$ ${Number(it.purchasePriceTWD).toLocaleString()}` : ""}<br>` : ""}
-        ${it.condition ? `品相：${esc(it.condition)}<br>` : ""}
-        ${it.location ? `位置：${esc(it.location)}<br>` : ""}
+        ${it.scale ? `比例 <b>${esc(it.scale)}</b><br>` : ""}
+        ${it.purchaseDate ? `入手 <b>${esc(it.purchaseDate)}</b>${it.purchasePriceTWD ? ` · NT$ ${Number(it.purchasePriceTWD).toLocaleString()}` : ""}<br>` : ""}
+        ${it.condition ? `品相 <b>${esc(it.condition)}</b><br>` : ""}
+        ${it.location ? `位置 <b>${esc(it.location)}</b><br>` : ""}
         ${it.notes ? esc(it.notes) : ""}
       </div>
+      ${it._local !== undefined ? `<button class="del" data-del="${it._local}">刪除</button>` : ""}
     </article>`).join("");
 
   const empty = $("empty");
-  if (!state.items.length) {
+  if (!items0.length) {
     empty.hidden = false;
-    empty.innerHTML = "還沒有收藏資料。<br>在 <code>data/collection.json</code> 新增第一台車，格式見 README。";
+    empty.innerHTML = "台帳は空です — 還沒有收藏資料。<br>點右上角「＋ 新增車輛」登録第一台。";
   } else if (!items.length) {
     empty.hidden = false;
-    empty.textContent = "沒有符合條件的車，換個關鍵字試試。";
-  } else {
-    empty.hidden = true;
-  }
+    empty.textContent = "該当なし — 沒有符合條件的車，換個關鍵字試試。";
+  } else empty.hidden = true;
 }
 
-fetch("data/collection.json")
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(items => {
-    state.items = Array.isArray(items) ? items : [];
-    [...new Set(state.items.map(it => it.series).filter(Boolean))].sort()
-      .forEach(s => $("series").insertAdjacentHTML("beforeend", `<option>${esc(s)}</option>`));
-    render();
-  })
-  .catch(() => {
-    $("stats").textContent = "";
-    $("empty").hidden = false;
-    $("empty").innerHTML = "讀不到 <code>data/collection.json</code>。<br>請透過本機伺服器或 GitHub Pages 開啟，不要直接用 file:// 開。";
-  });
+$("grid").addEventListener("click", e => {
+  const i = e.target.dataset?.del;
+  if (i === undefined) return;
+  if (!confirm("刪除這台車的紀錄？")) return;
+  state.local.splice(Number(i), 1);
+  localStorage.setItem(KEY, JSON.stringify(state.local));
+  refreshSeries(); render();
+});
 
-["q", "series", "sort"].forEach(id => $(id).addEventListener("input", render));
+$("addBtn").onclick = () => $("dlg").showModal();
+$("cancelBtn").onclick = () => $("dlg").close();
+$("addForm").addEventListener("submit", e => {
+  const fd = new FormData(e.target);
+  const it = Object.fromEntries([...fd.entries()].filter(([,v]) => String(v).trim() !== ""));
+  if (it.purchasePriceTWD) it.purchasePriceTWD = Number(it.purchasePriceTWD);
+  state.local.push(it);
+  localStorage.setItem(KEY, JSON.stringify(state.local));
+  e.target.reset();
+  refreshSeries(); render();
+});
+
+$("exportBtn").onclick = () => {
+  const data = all().map(({_local, ...it}) => it);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}));
+  a.download = "collection.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+["q","series","sort"].forEach(id => $(id).addEventListener("input", render));
+
+fetch("data/collection.json")
+  .then(r => r.ok ? r.json() : [])
+  .then(items => { state.remote = Array.isArray(items) ? items : []; })
+  .catch(() => { state.remote = []; })
+  .finally(() => { refreshSeries(); render(); });
 </script>
 </body>
 </html>
