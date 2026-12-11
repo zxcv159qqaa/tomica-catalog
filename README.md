@@ -1,42 +1,36 @@
-# Tomica 收藏目錄
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-個人 Tomica 收藏管理：記錄每台車的編號、系列、入手資訊與存放位置，並提供可搜尋、篩選的網頁介面，避免重複購買。
+## Getting Started
 
-## 使用方式
+First, run the development server:
 
-- 收藏資料放在 `data/collection.json`，新增一台車就加一筆物件；也可以在網頁上點「＋ 新增車輛」直接登録（存在瀏覽器本機），再用「匯出」下載 JSON 回存到 repo。
-- 用瀏覽器開啟 `index.html`（需透過本機伺服器或 GitHub Pages，`file://` 無法讀取 JSON），或在 repo 設定啟用 GitHub Pages 後直接用手機查詢。
-- 頁面提供關鍵字搜尋、系列篩選、排序，以及總台數與總花費統計。
-
-## 資料格式
-
-每筆收藏的欄位（`id` 與 `name` 必填，其餘可省略）：
-
-```json
-{
-  "id": "No.1",
-  "name": "Nissan GT-R",
-  "series": "一般系列",
-  "scale": "1/62",
-  "releaseYear": 2024,
-  "purchaseDate": "2026-12-10",
-  "purchasePriceTWD": 150,
-  "condition": "全新未拆",
-  "location": "展示櫃 A-1",
-  "photo": "",
-  "notes": ""
-}
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-欄位說明：
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-- `id`：Tomica 編號，例如 `No.1`、限定版可寫完整型號。
-- `series`：一般系列、Premium、Limited Vintage、Disney、限定版等，篩選選單會自動依資料產生。
-- `condition`：全新未拆、已拆封、把玩品等自由填寫。
-- `photo`：照片網址或 repo 內相對路徑，留空則顯示佔位圖示。
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## 後續可擴充
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-- 缺號清單（依系列比對編號範圍）
-- 照片上傳與縮圖
-- 匯出 CSV / 備份
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

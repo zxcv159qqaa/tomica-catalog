@@ -1,0 +1,18 @@
+{
+  "name": "Tomica Garage",
+  "short_name": "Tomica",
+  "description": "Tomica 小汽車收藏管理 — 編號速查、條碼與拍照辨識、防止重複購買",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#e60012",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
