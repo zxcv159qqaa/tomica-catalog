@@ -897,7 +897,7 @@
     "gen": 9
   },
   {
-    "id": "regular-58",
+    "id": "regular-58-g10",
     "number": 58,
     "series": "regular",
     "name_ja": "グリコワゴン",
@@ -910,7 +910,8 @@
     ],
     "image": "https://www.takaratomy.co.jp/products/tomica/new/images/2101/pic_058_01.jpg",
     "gen": 10,
-    "period": "2021/01〜"
+    "period": "2021/01〜2026/12",
+    "retired": true
   },
   {
     "id": "regular-59",
@@ -1353,7 +1354,7 @@
     "gen": 10
   },
   {
-    "id": "regular-88",
+    "id": "regular-88-g7",
     "number": 88,
     "series": "regular",
     "name_ja": "日産 フェアレディZ NISMO",
@@ -1365,7 +1366,9 @@
       }
     ],
     "image": "https://www.takaratomy.co.jp/products/tomica/lineup/regular/images/pic_088_01.jpg",
-    "gen": 7
+    "gen": 7,
+    "period": "〜2026/12",
+    "retired": true
   },
   {
     "id": "regular-89",
@@ -2062,7 +2065,7 @@
     "gen": 2
   },
   {
-    "id": "regular-135",
+    "id": "regular-135-g4",
     "number": 135,
     "series": "regular",
     "name_ja": "NX 日本通運 ウイングトレーラ",
@@ -2074,7 +2077,9 @@
       }
     ],
     "image": "https://www.takaratomy.co.jp/products/tomica/lineup/regular/images/pic_135_01.jpg",
-    "gen": 4
+    "gen": 4,
+    "period": "〜2026/12",
+    "retired": true
   },
   {
     "id": "regular-136",
@@ -25709,5 +25714,61 @@
     ],
     "period": "2023年",
     "note": "Asia Original・2023年"
+  },
+  {
+    "gen": 11,
+    "id": "regular-58",
+    "image": "https://www.takaratomy.co.jp/products/tomica/new/images/2612/pic_058_01.webp",
+    "manufacturer": "三菱",
+    "name_ja": "三菱 デリカD:5",
+    "note": "サスペンション。2026-12-19 発売、594円（税込）。替換 No.58 グリコワゴン（gen 10）。比例尺待確認。",
+    "number": 58,
+    "period": "2026/12〜",
+    "series": "regular",
+    "variants": [
+      {
+        "id": "r58g11",
+        "name": "通常版"
+      }
+    ]
+  },
+  {
+    "gen": 8,
+    "id": "regular-88",
+    "image": "https://www.takaratomy.co.jp/products/tomica/new/images/2612/pic_088_01.webp",
+    "manufacturer": "日産",
+    "name_ja": "日産 フェアレディZ",
+    "note": "サスペンション。2026-12-19 発売、594円（税込），另有初回特別仕様（顏色待確認）。替換 No.88 日産 フェアレディZ NISMO（gen 7）。比例尺待確認。",
+    "number": 88,
+    "period": "2026/12〜",
+    "series": "regular",
+    "variants": [
+      {
+        "id": "r88g8",
+        "name": "通常版"
+      },
+      {
+        "id": "r88g8f",
+        "is_first_edition": true,
+        "name": "初回特別仕様"
+      }
+    ]
+  },
+  {
+    "gen": 5,
+    "id": "regular-135",
+    "image": "https://www.takaratomy.co.jp/products/tomica/new/images/2612/pic_135_01.webp",
+    "manufacturer": "ホンダ",
+    "name_ja": "ホンダ スーパーカブ＆リヤカー屋台",
+    "note": "屋台連結切り離し／屋台・調理台付け替え。2026-12-19 発売、1,100円（税込）。替換 No.135 NX 日本通運 ウイングトレーラ（gen 4）。比例尺待確認。",
+    "number": 135,
+    "period": "2026/12〜",
+    "series": "regular",
+    "variants": [
+      {
+        "id": "r135g5",
+        "name": "通常版"
+      }
+    ]
   }
 ]

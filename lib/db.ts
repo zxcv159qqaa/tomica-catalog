@@ -88,4 +88,49 @@ db.version(4).stores({
   worldItems: 'id',
 });
 
+// 2026-12 new releases reuse numbers 58/88/135: the new cars take the
+// regular-58/88/135 car ids and the replaced cars become -g{gen} history
+// entries. Collection rows key on variantId (old cars keep r58/r88/r135,
+// new cars use r58g11/r88g8/r88g8f/r135g5), so they need no migration.
+// But wishlist (variantId field holds a car id), carImages (carId) and
+// janCodes (carId) reference cars by car id: rows written before this
+// release point at the OLD cars and must move to their -g{gen} ids, or
+// they would silently transfer to the new cars. This runs once, on first
+// open of the updated app, when every existing row still means the old car.
+const CAR_ID_MIGRATION_2026_12: Record<string, string> = {
+  'regular-58': 'regular-58-g10',
+  'regular-88': 'regular-88-g7',
+  'regular-135': 'regular-135-g4',
+};
+
+db.version(5)
+  .stores({})
+  .upgrade(async (tx) => {
+    const remap = (id: string | undefined) =>
+      id ? (CAR_ID_MIGRATION_2026_12[id] ?? id) : id;
+    await tx
+      .table('wishlist')
+      .toCollection()
+      .modify((row: WishlistItem) => {
+        row.variantId = remap(row.variantId);
+      });
+    await tx
+      .table('janCodes')
+      .toCollection()
+      .modify((row: JanCode) => {
+        row.carId = remap(row.carId);
+      });
+    // carImages is keyed by carId, so rows must be re-inserted under the
+    // new key; an image already stored under the target id wins.
+    const carImages = tx.table('carImages');
+    for (const [from, to] of Object.entries(CAR_ID_MIGRATION_2026_12)) {
+      const row = (await carImages.get(from)) as CarImage | undefined;
+      if (!row) continue;
+      await carImages.delete(from);
+      if (!(await carImages.get(to))) {
+        await carImages.put({ ...row, carId: to });
+      }
+    }
+  });
+
 export { db };
